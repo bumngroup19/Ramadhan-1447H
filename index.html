@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Ramadhan 1447 H</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1b5e20, #0d1f14);
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Background icons */
+  .bg span {
+    position: absolute;
+    font-size: 26px;
+    animation: float 12s linear infinite;
+    opacity: 0.85;
+  }
+
+  .bg span:nth-child(even) {
+    animation-duration: 16s;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(110vh) rotate(0deg);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(-10vh) rotate(360deg);
+      opacity: 1;
+    }
+  }
+
+  .card {
+    z-index: 2;
+    padding: 32px 28px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+
+  h1 {
+    font-size: 2.3rem;
+    margin-bottom: 6px;
+  }
+
+  p {
+    margin-top: 0;
+    opacity: 0.85;
+  }
+
+  .countdown {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+
+  .time-box {
+    background: rgba(0,0,0,0.4);
+    padding: 16px 18px;
+    border-radius: 16px;
+    min-width: 85px;
+  }
+
+  .time-box h2 {
+    margin: 0;
+    font-size: 1.9rem;
+    letter-spacing: 1px;
+  }
+
+  .time-box span {
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+
+  footer {
+    margin-top: 26px;
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ICON RAMADHAN MELAYANG -->
+<div class="bg">
+  <span style="left:8%">🌙</span>
+  <span style="left:18%">🕌</span>
+  <span style="left:28%">✨</span>
+  <span style="left:38%">🟢</span>
+  <span style="left:48%">🌟</span>
+  <span style="left:58%">🥙</span>
+  <span style="left:68%">🌙</span>
+  <span style="left:78%">✨</span>
+  <span style="left:88%">🕌</span>
+</div>
+
+<div class="card">
+  <h1>COUNTDOWN RAMADHAN 1447 H 🌙</h1>
+  <p>Menanti bulan suci penuh berkah</p>
+
+  <div class="countdown">
+    <div class="time-box">
+      <h2 id="days">0</h2>
+      <span>HARI</span>
+    </div>
+    <div class="time-box">
+      <h2 id="hours">00</h2>
+      <span>JAM</span>
+    </div>
+    <div class="time-box">
+      <h2 id="minutes">00</h2>
+      <span>MENIT</span>
+    </div>
+    <div class="time-box">
+      <h2 id="seconds">00</h2>
+      <span>DETIK</span>
+    </div>
+  </div>
+
+  <footer>© BUMN GROUP</footer>
+</div>
+
+<script>
+  // Perkiraan awal Ramadhan 1447 H
+  const ramadhanDate = new Date("February 17, 2026 00:00:00").getTime();
+
+  function pad(num) {
+    return String(num).padStart(2, "0");
+  }
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const distance = ramadhanDate - now;
+
+    if (distance < 0) return;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = pad(hours);
+    document.getElementById("minutes").innerText = pad(minutes);
+    document.getElementById("seconds").innerText = pad(seconds);
+  }, 1000);
+</script>
+
+</body>
+</html>
